@@ -1,5 +1,5 @@
-// Runs on a Korean-IP PC (Windows Task Scheduler, hourly). Scrapes the sources that block
-// overseas servers (kaswc, bokji), writes data/korea.json and pushes it only when it changed.
+// Runs on a Korean-IP PC (Windows Task Scheduler, every 6 hours). Scrapes the sources that block
+// overseas servers (kaswc, saswc, bokji), writes data/korea.json and pushes it only when it changed.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { scrapeAll, stampFirstSeen, todayKST } = await import(pathToFileURL(join(root, "netlify", "lib", "scrape.mjs")).href);
 
-const SOURCES = ["kaswc", "bokji"];
+const SOURCES = ["kaswc", "saswc", "bokji"];
 const FILE = join(root, "data", "korea.json");
 const LOG_DIR = join(process.env.LOCALAPPDATA || root, "welfare-radar");
 mkdirSync(LOG_DIR, { recursive: true });
@@ -60,7 +60,7 @@ async function main() {
     mkdirSync(dirname(FILE), { recursive: true });
     writeFileSync(FILE, JSON.stringify({ updatedAt: new Date().toISOString(), date: today, items: list, errors }, null, 1) + "\n", "utf8");
     gitRetry(["add", "data/korea.json"]);
-    gitRetry(["commit", "-m", "Update kaswc/bokji data (local scraper) - " + today, "-m", "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>", "--", "data/korea.json"]);
+    gitRetry(["commit", "-m", "Update kaswc/saswc/bokji data (local scraper) - " + today, "-m", "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>", "--", "data/korea.json"]);
     log("committed");
   }
 

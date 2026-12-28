@@ -336,6 +336,41 @@
    "category": [
     "기타"
    ]
+  },
+  {
+   "source": "saswc",
+   "title": "2026년 위기아동지원사업 신청 안내",
+   "org": "세이브더칠드런",
+   "url": "https://www.saswc.org/support/289094",
+   "start": "2026-11-06",
+   "end": "2099-12-31",
+   "target": [
+    "아동",
+    "한부모",
+    "다문화"
+   ],
+   "category": [
+    "생계비",
+    "의료비"
+   ],
+   "fetchedAt": "2026-12-04"
+  },
+  {
+   "source": "saswc",
+   "title": "2027년 교통사고 피해가정 장학생 모집 안내",
+   "org": "녹색교통운동",
+   "url": "https://www.saswc.org/support/289602",
+   "start": "2026-11-11",
+   "end": "2026-12-31",
+   "target": [
+    "청소년",
+    "장애인"
+   ],
+   "category": [
+    "교육비",
+    "심리정서지원"
+   ],
+   "fetchedAt": "2026-12-04"
   }
  ],
  "errors": {}

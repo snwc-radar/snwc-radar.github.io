@@ -1,4 +1,4 @@
-const UA = "Mozilla/5.0 (compatible; WelfareRadar/1.0; +https://snwc.netlify.app)";
+const UA = "Mozilla/5.0 (compatible; WelfareRadar/1.0; +https://snwc-radar.github.io/)";
 const FAR_FUTURE = "2099-12-31";
 
 const pad = (n) => String(n).padStart(2, "0");

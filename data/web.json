@@ -1,0 +1,501 @@
+{
+ "updatedAt": "2026-12-28T02:37:15.145Z",
+ "date": "2026-12-28",
+ "items": [
+  {
+   "source": "holt",
+   "title": "국내·외 입양인 및 입양가족을 위한 홈페이지 「ITDA 잇다」개설안내",
+   "org": "홀트아동복지회",
+   "url": "https://love.holt.or.kr/request_support/%ea%b5%ad%eb%82%b4%c2%b7%ec%99%b8-%ec%9e%85%ec%96%91%ec%9d%b8-%eb%b0%8f-%ec%9e%85%ec%96%91%ea%b0%80%ec%a1%b1%ec%9d%84-%ec%9c%84%ed%95%9c-%ed%99%88%ed%8e%98%ec%9d%b4%ec%a7%80-%e3%80%8citda-%ec%9e%87/",
+   "start": "2026-01-26",
+   "end": "2026-12-31",
+   "target": [
+    "아동",
+    "청소년"
+   ],
+   "category": [
+    "기타"
+   ]
+  },
+  {
+   "source": "holt",
+   "title": "2026 통합위기가정지원사업 '우리 가족을 지켜주세요' 대상자 모집",
+   "org": "홀트아동복지회",
+   "url": "https://love.holt.or.kr/request_support/2026-%ed%86%b5%ed%95%a9%ec%9c%84%ea%b8%b0%ea%b0%80%ec%a0%95%ec%a7%80%ec%9b%90%ec%82%ac%ec%97%85-%ec%9a%b0%eb%a6%ac-%ea%b0%80%ec%a1%b1%ec%9d%84-%ec%a7%80%ec%bc%9c%ec%a3%bc%ec%84%b8%ec%9a%94/",
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "target": [
+    "아동",
+    "청소년"
+   ],
+   "category": [
+    "위기긴급지원"
+   ]
+  },
+  {
+   "source": "kpang",
+   "title": "2026년 「KB Dream Wave 2030」 KB라스쿨 고등 6기 멘티 상시 모집",
+   "org": "사단법인 도구",
+   "url": "https://kpang.kr/2026111202/",
+   "start": "2026-11-18",
+   "end": "2099-12-31",
+   "target": [
+    "아동",
+    "청소년",
+    "청년"
+   ],
+   "category": [
+    "교육비",
+    "심리정서지원"
+   ],
+   "fetchedAt": "2026-11-18"
+  },
+  {
+   "source": "kpang",
+   "title": "[사랑의열매] 배분사업 아이디어 공모전",
+   "org": "사회복지공동모금회",
+   "url": "https://kpang.kr/2026112004/",
+   "start": "2026-11-16",
+   "end": "2027-01-15",
+   "target": [],
+   "category": [
+    "기타"
+   ],
+   "fetchedAt": "2026-12-04"
+  },
+  {
+   "source": "kpang",
+   "title": "2027 우리찬스 서포터즈 1기 모집",
+   "org": "우리금융미래재단·굿네이버스",
+   "url": "https://kpang.kr/2026112302/",
+   "start": "2026-12-04",
+   "end": "2027-12-27",
+   "target": [
+    "아동",
+    "청소년",
+    "청년"
+   ],
+   "category": [
+    "자립지원"
+   ],
+   "fetchedAt": "2026-12-03"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 교통사고 피해가정 신규 장학생 모집",
+   "org": "녹색교통운동",
+   "url": "https://kpang.kr/2026112605/",
+   "start": "2026-11-11",
+   "end": "2026-12-31",
+   "target": [
+    "아동",
+    "청소년",
+    "장애인"
+   ],
+   "category": [
+    "교육비",
+    "위기긴급지원"
+   ],
+   "fetchedAt": "2026-12-07"
+  },
+  {
+   "source": "kpang",
+   "title": "2026년 장애인·장애인단체 자동차 정비 지원사업 ‘드림카 시즌 14’",
+   "org": "한국장애인재단",
+   "url": "https://kpang.kr/2026112701/",
+   "start": "2026-09-14",
+   "end": "2099-12-31",
+   "target": [
+    "장애인"
+   ],
+   "category": [
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-07"
+  },
+  {
+   "source": "kpang",
+   "title": "2027학년도 제25기 교보생명 희망다솜 장학생 모집",
+   "org": "교보교육재단",
+   "url": "https://kpang.kr/2026112705/",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "target": [
+    "아동",
+    "청소년",
+    "한부모"
+   ],
+   "category": [
+    "생계비",
+    "교육비"
+   ],
+   "fetchedAt": "2026-12-07"
+  },
+  {
+   "source": "kpang",
+   "title": "자립준비청년 맞춤형 미래설계 지원사업 ‘꿈가득해(海)’",
+   "org": "한국해양진흥공사, 굿네이버스",
+   "url": "https://kpang.kr/2026113004/",
+   "start": "2026-11-27",
+   "end": "2027-01-06",
+   "target": [
+    "청년"
+   ],
+   "category": [
+    "교육비",
+    "자립지원"
+   ],
+   "fetchedAt": "2026-12-09"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 1분기 대한사회복지회 위기가정 지원사업",
+   "org": "대한사회복지회",
+   "url": "https://kpang.kr/2026120101/",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "target": [
+    "위기가정"
+   ],
+   "category": [
+    "생계비",
+    "의료비"
+   ],
+   "fetchedAt": "2026-12-13"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 녹색교통운동 교통사고 피해가정 장학금 지원사업",
+   "org": "녹색교통운동",
+   "url": "https://kpang.kr/2026120104/",
+   "start": "2026-11-11",
+   "end": "2026-12-31",
+   "target": [
+    "아동",
+    "청소년",
+    "장애인"
+   ],
+   "category": [
+    "교육비",
+    "심리정서지원"
+   ],
+   "fetchedAt": "2026-12-13"
+  },
+  {
+   "source": "kpang",
+   "title": "2026 하반기 카카오같이가치 사회적경제영역 같이기부 모금함 개설 참여단체 모집",
+   "org": "카카오같이가치, 함께일하는재단",
+   "url": "https://kpang.kr/2026120202/",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "target": [],
+   "category": [
+    "기타"
+   ],
+   "fetchedAt": "2026-12-16"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 그루터기 학습멘토링 ‘같이에듀’ 7기 초·중·고 참여기관 모집",
+   "org": "아이들과미래재단",
+   "url": "https://kpang.kr/2026120401/",
+   "start": "2026-12-03",
+   "end": "2026-12-28",
+   "target": [
+    "아동",
+    "청소년"
+   ],
+   "category": [
+    "교육비",
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-16"
+  },
+  {
+   "source": "kpang",
+   "title": "그루터기 학습멘토링 같이에듀 7기 느린학습자 참여기관(멘티) 모집",
+   "org": "아이들과미래재단",
+   "url": "https://kpang.kr/2026120402/",
+   "origin": "https://www.kidsfuture.or.kr/fd_news/news_view.php?mode=news_view&nn_seq=4245&page=1&type_code=NT0002&search_val=title_nm&search_str=",
+   "start": "2026-12-03",
+   "end": "2026-12-28",
+   "target": [
+    "아동",
+    "청소년"
+   ],
+   "category": [
+    "교육비",
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-22"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 빛의소리 희망기금 장학사업 영아티스트 오디션 모집",
+   "org": "함께걷는아이들",
+   "url": "https://kpang.kr/2026120406/",
+   "origin": "https://www.withu.or.kr/USR_main.asp??=News/Notice/view&bbs_no=660&bbs_option_cd=",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "target": [
+    "아동",
+    "장애인"
+   ],
+   "category": [
+    "교육비"
+   ],
+   "fetchedAt": "2026-12-24"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 1분기 국립산림치유원 나눔숲 캠프",
+   "org": "한국산림복지진흥원 국립산림치유원",
+   "url": "https://kpang.kr/2026120408/",
+   "origin": "https://www.fowi.or.kr/user/bbs/bbsView.do?bbsManageId=12&bbsId=9392",
+   "start": "2027-02-15",
+   "end": "2027-02-15",
+   "target": [
+    "장애인",
+    "한부모",
+    "다문화"
+   ],
+   "category": [
+    "심리정서지원",
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-24"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 복지현안지원사업",
+   "org": "대구사회복지공동모금회",
+   "url": "https://kpang.kr/2026120801/",
+   "origin": "https://proposal.chest.or.kr/",
+   "start": "2026-12-07",
+   "end": "2027-01-05",
+   "target": [
+    "아동"
+   ],
+   "category": [
+    "기타"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 소규모 복지기관 지원사업",
+   "org": "대구사회복지공동모금회",
+   "url": "https://kpang.kr/2026120802/",
+   "origin": "https://proposal.chest.or.kr/",
+   "start": "2026-12-07",
+   "end": "2027-01-05",
+   "target": [],
+   "category": [
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 상반기 빛이나 청년 문화·예술활동 지원사업 모집",
+   "org": "재단법인 빛이나",
+   "url": "https://kpang.kr/2026120903/",
+   "origin": "https://www.shiny.or.kr/42/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176894917&t=board",
+   "start": "2026-12-07",
+   "end": "2027-01-05",
+   "target": [
+    "청년"
+   ],
+   "category": [
+    "심리정서지원"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 1차 국립화순치유의숲 숲체험교육사업 참여기관 모집",
+   "org": "국립나주숲체원 국립화순치유의숲",
+   "url": "https://kpang.kr/2026121001/",
+   "origin": "https://www.fowi.or.kr/user/bbs/bbsView.do?bbsManageId=12&bbsId=9414",
+   "start": "2026-12-09",
+   "end": "2027-03-20",
+   "target": [
+    "아동",
+    "노인",
+    "장애인"
+   ],
+   "category": [
+    "교육비",
+    "심리정서지원"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 상반기 빛이나 문화·예술활동 지원사업",
+   "org": "재단법인 빛이나",
+   "url": "https://kpang.kr/2026121002/",
+   "origin": "https://www.shiny.or.kr/42/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176894917&t=board",
+   "start": "2026-12-07",
+   "end": "2027-01-05",
+   "target": [
+    "청년"
+   ],
+   "category": [
+    "심리정서지원"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 상반기 자립준비청년 식재료 지원사업",
+   "org": "KBS강태원복지재단",
+   "url": "https://kpang.kr/2026121003/",
+   "origin": "https://www.kbsktw.com/",
+   "start": "2026-12-08",
+   "end": "2026-12-30",
+   "target": [
+    "아동",
+    "청년"
+   ],
+   "category": [
+    "자립지원",
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "삼성꿈장학재단 2027년 신규 대학희망장학생 모집",
+   "org": "삼성꿈장학재단",
+   "url": "https://kpang.kr/2026121402/",
+   "origin": "https://www.sdream.or.kr/portal/information/boardView?boardId=BBS26000000000748658&bbsDivCd=BBSDC01",
+   "start": "2026-12-10",
+   "end": "2027-01-11",
+   "target": [],
+   "category": [
+    "교육비"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "희귀난치성질환 및 장애아동·청소년 의료비 지원사업",
+   "org": "밀알복지재단",
+   "url": "https://kpang.kr/2026121404/",
+   "origin": "https://www.miral.org/news/notice.do?mode=view&postIdx=207978&page=1&keyword=",
+   "start": "2026-12-28",
+   "end": "2099-12-31",
+   "target": [
+    "아동",
+    "청소년",
+    "장애인"
+   ],
+   "category": [
+    "의료비",
+    "주거비"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "자립준비청년 동절기 물품 지원사업",
+   "org": "열매나눔재단",
+   "url": "https://kpang.kr/2026122301/",
+   "origin": "https://merryyear.org/archives/news/30408/",
+   "start": "2026-12-21",
+   "end": "2026-12-28",
+   "target": [
+    "아동",
+    "청년"
+   ],
+   "category": [
+    "주거비",
+    "자립지원"
+   ],
+   "fetchedAt": "2026-12-27"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 사회복지사업 참여기관 모집",
+   "org": "아산사회복지재단",
+   "url": "https://kpang.kr/2026122302/",
+   "origin": "https://www.asanfoundation.or.kr/af/foundation/notice/afFoundationNoticeDetail.do?pageIndex=1&idx=11307&noticeTypeClsf=N&searchCondition=&searchKeyword=",
+   "start": "2027-01-18",
+   "end": "2027-02-26",
+   "target": [],
+   "category": [
+    "위기긴급지원"
+   ],
+   "fetchedAt": "2026-12-27"
+  },
+  {
+   "source": "kpang",
+   "title": "동절기 공동생활가정 주거환경개선 지원사업",
+   "org": "열매나눔재단",
+   "url": "https://kpang.kr/2026122401/",
+   "origin": "https://merryyear.org/archives/news/30431/",
+   "start": "2026-12-21",
+   "end": "2026-12-28",
+   "target": [
+    "아동"
+   ],
+   "category": [
+    "주거비",
+    "물품지원"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "2027년 설맞이 취약노인 생계물품 지원사업 ‘우리금융 福 꾸러미’ 참여기관 모집",
+   "org": "우리금융미래재단",
+   "url": "https://kpang.kr/2026122402/",
+   "origin": "https://www.miral.org/news/notice.do?mode=view&postIdx=208162&page=1&keyword=",
+   "start": "2026-12-24",
+   "end": "2027-01-07",
+   "target": [
+    "아동",
+    "노인"
+   ],
+   "category": [
+    "생계비",
+    "자립지원"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "[카카오같이가치·함께일하는재단] 2026년 하반기 사회적경제영역 같이기부 모금함 개설 참여단체 모집",
+   "org": "함께일하는재단",
+   "url": "https://kpang.kr/2026122403/",
+   "origin": "https://hamkke.org/archives/business/53420",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "target": [],
+   "category": [
+    "기타"
+   ],
+   "fetchedAt": "2026-12-28"
+  },
+  {
+   "source": "kpang",
+   "title": "희귀난치질환 아동 의료비 지원사업 ‘우리 함께 더 케어 시즌4’ 모집",
+   "org": "우리금융미래재단, 세이브더칠드런 서울지역본부",
+   "url": "https://kpang.kr/2026122404/",
+   "origin": "https://bokji.net/not/biz/01_01.bokji",
+   "start": "2027-01-22",
+   "end": "2027-01-22",
+   "target": [
+    "아동",
+    "한부모"
+   ],
+   "category": [
+    "의료비",
+    "자립지원"
+   ],
+   "fetchedAt": "2026-12-28"
+  }
+ ],
+ "errors": {}
+}
