@@ -120,6 +120,27 @@
   .btn.primary{ background:var(--blue); color:#fff; }
   .btn.quiet{ background:var(--fill); }
 
+  /* ---------- 의견 게시판 ---------- */
+  .board-title{ margin:0; font-size:15px; font-weight:700; color:var(--dim); }
+  .board-form{ display:grid; gap:8px; margin-top:8px; }
+  .board-form label{ display:grid; gap:4px; font-size:13px; font-weight:600; }
+  .board-form textarea, .board-form input{
+    width:100%; min-width:0; padding:8px 11px; font:400 16px/1.45 var(--font); letter-spacing:inherit; color:var(--ink);
+    background:#fff; border:1px solid #A5A5AD; border-radius:9px;
+  }
+  .board-form textarea{ min-height:72px; resize:vertical; }
+  .board-form textarea:focus, .board-form input:focus{ outline:none; border-color:var(--blue); box-shadow:0 0 0 3.5px rgba(0,110,230,.25); }
+  .board-form .trap{ position:absolute; left:-9999px; }
+  .board-hint{ margin:0; font-size:13px; line-height:1.5; color:var(--dim); }
+  .board-msg{ margin:0; font-size:14px; font-weight:600; color:#A31D10; }
+  .board-list{ list-style:none; margin:14px 0 0; padding:0; }
+  .board-list li{ padding:10px 0; border-top:1px solid var(--hair); font-size:14px; line-height:1.5; }
+  .board-by{ display:flex; justify-content:space-between; gap:8px; font-size:13px; color:var(--dim); }
+  .board-by b{ font-weight:600; color:var(--ink); }
+  .board-text{ margin:2px 0 0; white-space:pre-wrap; }
+  .board-reply{ margin:6px 0 0; padding:7px 10px; border-radius:9px; background:#E5F0FE; color:#0A3F7D; white-space:pre-wrap; }
+  .board-more{ min-height:38px; font-size:14px; font-weight:600; color:var(--blue-ink); }
+
   /* ---------- 필터 목록 ---------- */
   .f-section-title{ margin:0; padding:0 10px 6px; font-size:15px; font-weight:700; color:var(--dim); }
   .f-section + .f-section{ margin-top:18px; }
@@ -229,6 +250,7 @@
       -webkit-backdrop-filter:blur(40px) saturate(170%); backdrop-filter:blur(40px) saturate(170%);
       border-right:1px solid var(--hair); scrollbar-width:thin; scrollbar-color:rgba(0,0,0,.22) transparent;
     }
+    #boardHome{ margin-top:22px; padding:18px 10px 0; border-top:1px solid var(--hair); } #boardHome:empty{ display:none; }
     .sidebar .f-row.on{ background:var(--blue); font-weight:600; }
     .sidebar .f-row.on, .sidebar .f-row.on > svg, .sidebar .f-row.on .f-row-count{ color:#fff; }
     .sidebar .f-row + .f-row{ margin-top:1px; }
@@ -237,6 +259,8 @@
     .filter-btn, .sheet, .sheet-backdrop{ display:none; }
   }
   @media (max-width:900px){
+    #boardSpot .board{ margin-top:28px; padding:18px 16px; background:var(--panel); border-radius:18px; box-shadow:0 0 0 .5px var(--hair), 0 6px 20px -10px rgba(0,0,0,.14); }
+    .board-title{ font-size:19px; color:var(--ink); } .board-more{ min-height:44px; }
     .nav-btn, .btn{ min-height:44px; }
     .nav-btn{ min-width:44px; border-radius:22px; }
     .sum-btn{ min-height:44px; border-radius:22px; } .chip{ min-height:44px; border-radius:22px; } .clear-btn{ min-height:44px; }
@@ -325,7 +349,7 @@
   }
   @media print{
     body{ height:auto; overflow:visible; padding:0; background:none; } .app{ display:block; height:auto; overflow:visible; box-shadow:none; }
-    .pane{ overflow:visible; background:none; } .sidebar, .picks, .today-line, .card-actions, .segmented, .navbar-actions{ display:none; } .card{ break-inside:avoid; }
+    .pane{ overflow:visible; background:none; } .sidebar, .board, .picks, .today-line, .card-actions, .segmented, .navbar-actions{ display:none; } .card{ break-inside:avoid; }
   }
   #paneTop{ height:1px; margin-bottom:-1px; }
 </style>
@@ -333,8 +357,21 @@
 <body>
 
 <div class="app">
-  <aside class="sidebar" aria-label="출처">
+  <aside class="sidebar" aria-label="출처와 의견">
     <div id="filterPanelDesktop"></div>
+    <div id="boardHome"><section class="board" id="board" aria-labelledby="boardTitle" hidden>
+      <h2 class="board-title" id="boardTitle">의견 게시판</h2>
+      <form class="board-form" id="boardForm">
+        <label>의견<textarea id="boardText" maxlength="500" required placeholder="틀린 정보, 빠진 공고, 바라는 점"></textarea></label>
+        <label>이름(선택)<input type="text" id="boardName" maxlength="20" placeholder="비우면 익명" autocomplete="off"></label>
+        <input class="trap" type="text" id="boardSite" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <p class="board-hint">누구나 볼 수 있어요. 이용자 이름, 연락처 같은 개인정보는 적지 마세요.</p>
+        <p class="board-msg" id="boardMsg" role="alert" hidden></p>
+        <button type="submit" class="btn primary" id="boardSend">의견 남기기</button>
+      </form>
+      <ul class="board-list" id="boardList"></ul>
+      <button type="button" class="board-more" id="boardMore" hidden></button>
+    </section></div>
   </aside>
 
   <div class="pane" id="pane">
@@ -388,6 +425,7 @@
         <div class="list" id="cards"></div>
         <noscript>이 페이지는 자바스크립트를 켜야 공고 목록이 보입니다.</noscript>
       </main>
+      <div id="boardSpot"></div>
       <footer class="note">본 목록은 각 기관 공고 페이지를 자동으로 요약·정리한 것으로 표기 오류가 있을 수 있습니다. 신청 전 반드시 "공고 보기"에서 원문과 정확한 접수기간·자격요건을 확인하세요. 지원 종류와 대상은 제목과 공고 내용을 바탕으로 자동 분류되어 실제 조건과 다를 수 있습니다.</footer>
     </div>
   </div>
@@ -415,6 +453,8 @@
   var LAST_UPDATED = "2026-12-28";
   // 공고 데이터가 있는 곳. 다른 곳에 복사한 페이지도 여기서 읽는다
   var DATA_BASE = "https://snwc-radar.github.io/";
+  // 의견 게시판 저장소(tools/board.gs를 배포한 주소). 비어 있으면 게시판을 숨긴다
+  var BOARD_URL = "";
 
   var SOURCES = { kpang: "정보광장", holt: "홀트아동복지회", kaswc: "한국사회복지관협회", saswc: "서울시사회복지관협회", bokji: "복지넷" };
 
@@ -1338,6 +1378,62 @@
       showToast(diff > 0 ? '새 공고 ' + diff + '건을 찾았어요' : '최신 상태예요 · 접수중 ' + openPrograms.length + '건');
     });
   });
+
+  // ---------- 의견 게시판 ----------
+  (function(){
+    if(!BOARD_URL) return;
+    var board = $("board"), form = $("boardForm"), send = $("boardSend"), msg = $("boardMsg"), more = $("boardMore");
+    var posts = [], showAll = false, FEW = 5;
+    var ERRORS = {
+      short: '의견을 두 글자 이상 적어 주세요.',
+      long: '500자까지 쓸 수 있어요. 조금 줄여 주세요.',
+      private: '전화번호나 주민등록번호가 들어 있어요. 지우고 다시 남겨 주세요.',
+      busy: '지금 글이 많이 올라오고 있어요. 1분 뒤 다시 눌러 주세요.'
+    };
+    // 컴퓨터에서는 왼쪽 출처 아래, 휴대폰에서는 목록 아래에 둡니다
+    var wide = window.matchMedia('(min-width:901px)');
+    function place(){ $(wide.matches ? 'boardHome' : 'boardSpot').appendChild(board); }
+    wide.addEventListener('change', place);
+    place();
+    board.hidden = false;
+
+    function render(){
+      $("boardList").innerHTML = posts.slice(0, showAll ? posts.length : FEW).map(function(p){
+        return '<li><div class="board-by"><b>' + esc(p.name) + '</b><span class="tabular">' + esc(updatedLabel(p.at).slice(0, 10).replace(/-/g, '.')) + '</span></div>' +
+          '<p class="board-text">' + esc(p.text) + '</p>' +
+          (p.reply ? '<p class="board-reply"><b>답변</b> ' + esc(p.reply) + '</p>' : '') + '</li>';
+      }).join('') || '<li class="board-hint">첫 의견을 남겨 주세요.</li>';
+      more.hidden = posts.length <= FEW;
+      more.textContent = showAll ? '접기' : '의견 ' + (posts.length - FEW) + '개 더 보기';
+    }
+    more.addEventListener('click', function(){ showAll = !showAll; render(); });
+    function read(res){ if(!res.ok) throw new Error('bad_status'); return res.json(); }
+    function fail(text){ msg.textContent = text; msg.hidden = false; }
+
+    fetch(BOARD_URL).then(read).then(function(d){ posts = d.posts || []; render(); }).catch(function(){
+      $("boardList").innerHTML = '<li class="board-hint">의견을 불러오지 못했어요. 페이지를 다시 열어 주세요.</li>';
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.hidden = true;
+      send.disabled = true;
+      send.textContent = '올리는 중…';
+      // 문자열로 보내면 text/plain이라 구글이 막는 사전 확인 요청이 생기지 않는다
+      fetch(BOARD_URL, { method: 'POST', body: JSON.stringify({ text: $("boardText").value, name: $("boardName").value, site: $("boardSite").value }) }).then(read).then(function(d){
+        if(!d.ok) return fail(ERRORS[d.error] || '올리지 못했어요. 잠시 후 다시 눌러 주세요.');
+        posts = d.posts || [];
+        $("boardText").value = '';
+        render();
+        showToast('의견을 올렸어요');
+      }).catch(function(){
+        fail('올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+      }).then(function(){
+        send.disabled = false;
+        send.textContent = '의견 남기기';
+      });
+    });
+  })();
 </script>
 <!-- 방문 수 집계(쿠키 없음). 통계는 snwc-radar.goatcounter.com 에서 관리자만 본다 -->
 <script>window.goatcounter = { path: '/', no_onload: location.host !== 'snwc-radar.github.io' };</script>
