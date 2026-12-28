@@ -57,7 +57,7 @@
   }
   .nav-btn svg{ font-size:16px; }
   .install-btn{ background:var(--blue); color:#fff; }
-  .nav-btn:active, .btn:active, .card-cta:active, .upload-btn:active, .sum-btn:not(:disabled):active, .tile:active, .chip:active{ transform:scale(.96); }
+  .nav-btn:active, .btn:active, .card-cta:active, .sum-btn:not(:disabled):active, .tile:active, .chip:active{ transform:scale(.96); }
   .refresh-btn.loading svg{ animation:spin 1s linear infinite; }
   @keyframes spin{ to{ transform:rotate(360deg); } }
   .badge{ min-width:19px; height:19px; padding:0 5px; border-radius:10px; background:var(--blue); color:#fff; font-size:13px; font-weight:700; line-height:19px; text-align:center; }
@@ -112,45 +112,13 @@
   .sum-btn b{ font-weight:700; color:var(--blue-ink); } .sum-btn.ends b{ color:#C4271A; }
   .sum-btn.on{ background:var(--ink); color:#fff; } .sum-btn.on b{ color:#fff; }
   .sum-btn:disabled b{ color:var(--dim); } .sum-btn:disabled{ color:var(--dim); }
-  .sum-btn.add{ display:none; }
 
-  /* ---------- 공고 등록 ---------- */
-  .upload-card{ display:flex; flex-direction:column; gap:10px; }
-  .upload-title{ font-size:20px; line-height:1.3; font-weight:700; letter-spacing:-.025em; }
-  .upload-sub{ margin-top:4px; font-size:14px; line-height:1.5; color:var(--dim); }
-  .paste-box{
-    flex:1 1 44px; min-height:44px; overflow-y:auto; padding:11px 13px; border:1.5px dashed #A9B2C0; border-radius:11px; background:var(--pane);
-    font-size:14px; line-height:1.5; outline:none; cursor:text; transition:border-color .15s, box-shadow .15s;
-  }
-  .paste-box:empty::before{ content:attr(data-placeholder); color:var(--dim); }
-  .paste-box:focus{ border:1.5px solid var(--blue); box-shadow:0 0 0 3.5px rgba(0,110,230,.22); background:#fff; }
-  .file-input{ position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
-  .upload-btn, .btn{
+  .btn{
     display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 18px; border-radius:9px;
     font-weight:600; font-size:15px; cursor:pointer; transition:background .15s, transform .25s var(--spring);
   }
-  .upload-btn{ width:100%; }
-  .upload-btn, .btn.primary{ background:var(--blue); color:#fff; }
+  .btn.primary{ background:var(--blue); color:#fff; }
   .btn.quiet{ background:var(--fill); }
-  .file-input:focus-visible + .upload-btn{ outline:3px solid rgba(0,110,230,.55); outline-offset:2px; }
-  .upload-status{ margin-top:14px; padding:11px 16px; border-radius:12px; background:#E5F0FE; color:#0A3F7D; font-weight:500; }
-  .upload-status.error{ background:#FDE9E7; color:#A31D10; }
-
-  .review-form{ margin-top:14px; display:grid; gap:14px; }
-  .review-title{ font-size:20px; font-weight:700; letter-spacing:-.025em; }
-  .review-hint{ margin-top:-10px; font-size:14px; color:var(--dim); }
-  .review-field{ display:grid; gap:5px; font-size:14px; font-weight:600; }
-  .review-field input{
-    width:100%; min-width:0; min-height:40px; padding:7px 11px; font:400 16px/1.4 var(--font); color:var(--ink); background:#fff;
-    border:1px solid #A5A5AD; border-radius:8px; transition:box-shadow .15s, border-color .15s;
-  }
-  .review-field input:focus{ outline:none; border-color:var(--blue); box-shadow:0 0 0 3.5px rgba(0,110,230,.25); }
-  .review-dates{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  .review-label{ font-size:14px; font-weight:600; margin-bottom:7px; }
-  .review-chipgroup{ display:flex; flex-wrap:wrap; gap:7px; }
-  .rv-chip{ min-height:36px; padding:0 14px; border-radius:18px; background:var(--fill); font-size:14px; font-weight:500; transition:background .15s, color .15s; }
-  .rv-chip.on{ background:var(--blue); color:#fff; font-weight:600; }
-  .review-actions{ display:flex; justify-content:flex-end; gap:8px; }
 
   /* ---------- 필터 목록 ---------- */
   .f-section-title{ margin:0; padding:0 10px 6px; font-size:15px; font-weight:700; color:var(--dim); }
@@ -261,8 +229,6 @@
       -webkit-backdrop-filter:blur(40px) saturate(170%); backdrop-filter:blur(40px) saturate(170%);
       border-right:1px solid var(--hair); scrollbar-width:thin; scrollbar-color:rgba(0,0,0,.22) transparent;
     }
-    #uploadHome{ margin-top:24px; padding:18px 10px 0; border-top:1px solid var(--hair); }
-    .upload-title{ font-size:17px; } .paste-box{ flex:none; min-height:92px; background:rgba(255,255,255,.7); }
     .sidebar .f-row.on{ background:var(--blue); font-weight:600; }
     .sidebar .f-row.on, .sidebar .f-row.on > svg, .sidebar .f-row.on .f-row-count{ color:#fff; }
     .sidebar .f-row + .f-row{ margin-top:1px; }
@@ -271,14 +237,11 @@
     .filter-btn, .sheet, .sheet-backdrop{ display:none; }
   }
   @media (max-width:900px){
-    .upload-card{ margin-top:12px; padding:16px; background:var(--panel); border-radius:18px; box-shadow:0 0 0 .5px var(--hair), 0 6px 20px -10px rgba(0,0,0,.14); display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
-    .paste-box{ grid-column:1/-1; min-height:44px; max-height:150px; }
-    .upload-wrap{ grid-column:2; grid-row:1; }
-    .upload-btn, .nav-btn, .btn{ min-height:44px; }
+    .nav-btn, .btn{ min-height:44px; }
     .nav-btn{ min-width:44px; border-radius:22px; }
-    .sum-btn{ min-height:44px; border-radius:22px; } .sum-btn.add{ display:inline-block; } .chip{ min-height:44px; border-radius:22px; } .clear-btn{ min-height:44px; }
+    .sum-btn{ min-height:44px; border-radius:22px; } .chip{ min-height:44px; border-radius:22px; } .clear-btn{ min-height:44px; }
     .share-btn{ width:44px; height:44px; } .card-cta{ min-height:44px; border-radius:22px; padding:0 18px; }
-    .seg-btn{ min-height:40px; } .rv-chip{ min-height:42px; border-radius:21px; }
+    .seg-btn{ min-height:40px; }
   }
   @media (min-width:641px) and (max-width:1120px){
     .tile{ display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px; padding:12px; } .tile svg{ font-size:23px; }
@@ -304,9 +267,6 @@
     .row > .due{ display:none; } .row-meta .in-due{ display:inline; font-weight:600; }
     .row-actions{ grid-column:2; grid-row:1/3; }
     .row .card-cta{ width:44px; }
-    .upload-text{ display:contents; }
-    .upload-sub{ grid-column:1/-1; margin:0; }
-    .review-form{ padding:18px 16px; }
   }
   @media (max-width:345px){ .chips .chip{ font-size:14px; } .card{ grid-template-columns:56px minmax(0,1fr); gap:12px; padding:14px; } .nav-btn{ padding:0 10px; } }
 
@@ -353,7 +313,7 @@
   @media (hover:hover){
     .nav-btn:not(:disabled):not(.install-btn):hover, .card-cta:hover{ background:var(--fill-2); }
     .picks button:not(.on):hover, .sum-btn:not(:disabled):not(.on):hover, .share-btn:hover, .f-row:not(:disabled):not(.on):hover{ background:var(--fill); }
-    .upload-btn:hover, .btn.primary:hover, .install-btn:hover{ background:var(--blue-ink); }
+    .btn.primary:hover, .install-btn:hover{ background:var(--blue-ink); }
     .card:hover{ box-shadow:0 0 0 .5px var(--hair), 0 10px 26px -10px rgba(0,0,0,.24); }
     .card-title a:hover{ color:var(--blue-ink); }
   }
@@ -373,21 +333,8 @@
 <body>
 
 <div class="app">
-  <aside class="sidebar" aria-label="출처와 업로드">
+  <aside class="sidebar" aria-label="출처">
     <div id="filterPanelDesktop"></div>
-    <div id="uploadHome">
-    <section class="upload-card" id="uploadCard" aria-label="지원사업 업로드">
-      <div class="upload-text">
-        <div class="upload-title">지원사업 업로드</div>
-        <div class="upload-sub">PDF나 사진(JPG, 캡처본)을 올리면 지원 종류와 대상을 자동으로 찾아요</div>
-      </div>
-      <div class="paste-box" id="pasteBox" contenteditable="true" role="textbox" aria-multiline="true" aria-label="텍스트나 캡처 이미지 붙여넣기" data-placeholder="여기에 텍스트나 캡처 이미지를 붙여넣으세요 (Ctrl+V)"></div>
-      <div class="upload-wrap">
-        <input class="file-input" type="file" id="fileInput" accept=".pdf,application/pdf,image/*">
-        <label class="upload-btn" for="fileInput">파일 선택</label>
-      </div>
-    </section>
-    </div>
   </aside>
 
   <div class="pane" id="pane">
@@ -428,34 +375,7 @@
         <p class="now">지금 <b id="nowLabel"></b> 접수 중</p>
         <button type="button" class="sum-btn" id="sumNew" aria-pressed="false"><span></span> <b class="tabular"></b></button>
         <button type="button" class="sum-btn ends" id="sumDue" aria-pressed="false"><span>7일 안에 마감</span> <b class="tabular"></b></button>
-        <button type="button" class="sum-btn add" id="uploadToggle" aria-expanded="false" aria-controls="uploadCard">공고 등록</button>
       </div>
-      <div id="uploadSpot"></div>
-      <div class="upload-status" id="uploadStatus" role="status" hidden></div>
-      <div class="review-form widget" id="reviewForm" hidden>
-        <div class="review-title">내용을 확인하고 등록하세요</div>
-        <div class="review-hint">자동으로 추출한 값이라 정확하지 않을 수 있어요. 필요한 부분을 고쳐주세요.</div>
-        <label class="review-field">사업명<input type="text" id="rvTitle" placeholder="사업명을 입력하세요"></label>
-        <label class="review-field">주관기관<input type="text" id="rvOrg" placeholder="주관기관(선택)"></label>
-        <label class="review-field">원문 링크<input type="text" id="rvUrl" inputmode="url" placeholder="https://... (선택)"></label>
-        <div class="review-dates">
-          <label class="review-field">접수 시작<input type="date" id="rvStart"></label>
-          <label class="review-field">접수 종료<input type="date" id="rvEnd"></label>
-        </div>
-        <div>
-          <div class="review-label">대상</div>
-          <div class="review-chipgroup" id="rvTargetChips"></div>
-        </div>
-        <div>
-          <div class="review-label">지원 종류</div>
-          <div class="review-chipgroup" id="rvCategoryChips"></div>
-        </div>
-        <div class="review-actions">
-          <button type="button" class="btn quiet" id="rvCancel">취소</button>
-          <button type="button" class="btn primary" id="rvSubmit">등록하기</button>
-        </div>
-      </div>
-
       <main>
         <div class="results-toolbar">
           <div class="count-label" id="listTop"><span class="picked" id="picked"></span><b id="countNum">0</b>건<span class="soon-note" id="soonNote"></span><button type="button" class="clear-btn" id="clearPicks" hidden>선택 지우기</button></div>
@@ -495,9 +415,9 @@
   var LAST_UPDATED = "2026-12-28";
   var API_BASE = "https://snwc.netlify.app";
   // 매일 바뀌는 공고 데이터는 GitHub Pages에서 읽는다 (Netlify 재배포 불필요)
-  var DATA_BASE = "https://bsj3843-jpg.github.io/welfare-radar/";
+  var DATA_BASE = "https://snwc-welfare.github.io/";
 
-  var SOURCES = { kpang: "정보광장", holt: "홀트아동복지회", kaswc: "한국사회복지관협회", saswc: "서울시사회복지관협회", bokji: "복지넷", user: "직원 등록" };
+  var SOURCES = { kpang: "정보광장", holt: "홀트아동복지회", kaswc: "한국사회복지관협회", saswc: "서울시사회복지관협회", bokji: "복지넷" };
 
   var ICONS = {
     child: '<circle cx="12" cy="9" r="3.2"/><path d="M6 20c.7-3.3 3-5 6-5s5.3 1.7 6 5"/>',
@@ -587,7 +507,6 @@
   var BASE_PROGRAMS = PROGRAMS.slice();
   var scrapedItems = [];
   var koreaItems = [];
-  var userItems = [];
   var addedByUrl = {};
   var scrapedUpdatedAt = null;
   var scrapedDate = '';
@@ -610,7 +529,7 @@
   } catch(e) { seenAtLoad = null; }
   var firstVisit = (seenAtLoad === null);
   function flagNew(){
-    var shared = openPrograms.filter(function(p){ return p.source !== 'user'; });
+    var shared = openPrograms.slice();
     shared.forEach(function(p){
       if (p.isNew === undefined) p.isNew = !firstVisit && !seenAtLoad.has(programKey(p));
     });
@@ -679,7 +598,7 @@
     "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33257": ["기타"]
   };
   function fixTypes(){
-    PROGRAMS.forEach(function(p){ if(p.source !== 'user' && TYPE_FIX[p.url]) p.category = TYPE_FIX[p.url]; });
+    PROGRAMS.forEach(function(p){ if(TYPE_FIX[p.url]) p.category = TYPE_FIX[p.url]; });
   }
 
   // ---------- 지원 종류와 대상 고르기 ----------
@@ -712,7 +631,7 @@
     return askWho ? (p.target.length ? '위기가정 대상, 자격 확인 필요' : '대상 확인 필요') : '지원 항목 확인 필요';
   }
 
-  var SOURCE_META = [["kpang","grid"],["holt","grid"],["kaswc","grid"],["saswc","grid"],["bokji","grid"],["user","grid"]];
+  var SOURCE_META = [["kpang","grid"],["holt","grid"],["kaswc","grid"],["saswc","grid"],["bokji","grid"]];
   var desktopPanel = $("filterPanelDesktop");
   var mobilePanel = $("filterPanelMobile");
   [desktopPanel, mobilePanel].forEach(function(panel){
@@ -902,7 +821,6 @@
   // ---------- 올라온 날 ----------
   // 무엇을 근거로 한 날짜인지 이름을 함께 보입니다. 근거가 없으면 짐작하지 않습니다.
   //   게시일: 수집 자료의 posted, 또는 정보광장 글 주소에 든 날짜(kpang.kr/2026122404/)
-  //   등록일: 직원이 이 페이지에서 등록한 날
   //   처음 보인 날: 수집 자료의 firstSeen, 또는 저장소 기록에서 처음 나타난 날(FIRST_SEEN)
   var FIRST_SEEN = {
      "https://share.kaswc.or.kr/info2/9580": "2026-10-28",
@@ -935,7 +853,6 @@
     var slug = p.source === 'kpang' && /\/(20\d{2})(\d{2})(\d{2})\d{2}\/?$/.exec(p.url || '');
     var found = info.posted ? [info.posted, '게시일'] :
       slug ? [slug[1] + '-' + slug[2] + '-' + slug[3], '게시일'] :
-      p.added ? [p.added, '등록일'] :
       info.firstSeen || FIRST_SEEN[p.url] ? [info.firstSeen || FIRST_SEEN[p.url], '처음 보인 날'] : null;
     if(!found || found[0] > dayKey(today)) return null;
     return { date: found[0], kind: found[1], ago: Math.round((today - parseDate(found[0])) / 86400000) };
@@ -1238,25 +1155,6 @@
     else if(!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
   });
 
-  // ---------- 업로드 칸의 자리 ----------
-  // 컴퓨터에서는 왼쪽 아래에 늘 보이고, 휴대폰에서는 '공고 등록'을 누르면 열립니다
-  var wide = window.matchMedia('(min-width:901px)');
-  function placeUpload(){
-    var card = $("uploadCard"), open = $("uploadToggle").getAttribute('aria-expanded') === 'true';
-    $(wide.matches ? 'uploadHome' : 'uploadSpot').appendChild(card);
-    card.hidden = !wide.matches && !open;
-  }
-  $("uploadToggle").addEventListener('click', function(){
-    var open = this.getAttribute('aria-expanded') !== 'true';
-    this.setAttribute('aria-expanded', open ? 'true' : 'false');
-    placeUpload();
-    if(open) move($("uploadCard"), [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE });
-  });
-  wide.addEventListener('change', placeUpload);
-  placeUpload();
-  // 목록을 내려 보던 중에 올려도 안내 글이 보이도록
-  new MutationObserver(function(){ if(!$("uploadStatus").hidden) scrollToEl($("uploadStatus"), 'center'); }).observe($("uploadStatus"), { childList: true });
-
   // 내용이 도구 막대 밑으로 지나갈 때만 경계선을 보입니다
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(en){ $("navbar").classList.toggle('scrolled', !en[0].isIntersecting); }).observe($("paneTop"));
@@ -1311,198 +1209,6 @@
     installBtn.hidden = true;
   });
 
-  // ---------- Find by document (PDF / image) ----------
-  var PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-  var PDFJS_WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  var TESSERACT_URL = "https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/7.0.0/tesseract.min.js";
-
-  var TARGET_KEYWORDS = {
-    "아동": ["아동","어린이"],
-    "청소년": ["청소년"],
-    "청년": ["청년"],
-    "노인": ["노인","어르신","고령자"],
-    "장애인": ["장애인","장애"],
-    "한부모": ["한부모","미혼모","미혼부","조손가정"],
-    "다문화": ["다문화","이주민","외국인","탈북","북한이탈"],
-    "위기가정": ["위기가정","위기","취약가정","긴급"]
-  };
-  var CATEGORY_KEYWORDS = {
-    "생계비": ["생계비","생계","생활비"],
-    "의료비": ["의료비","의료","치료비","진료비"],
-    "주거비": ["주거비","주거","임대료","월세"],
-    "교육비": ["교육비","학비","장학"],
-    "자립지원": ["자립"],
-    "심리정서지원": ["심리","정서","상담"],
-    "위기긴급지원": ["긴급지원","위기지원"],
-    "물품지원": ["물품","생필품"]
-  };
-
-  function extractKeywordTags(text){
-    var t = text || "";
-    var targets = Object.keys(TARGET_KEYWORDS).filter(function(tag){
-      return TARGET_KEYWORDS[tag].some(function(kw){ return t.indexOf(kw) !== -1; });
-    });
-    var categories = Object.keys(CATEGORY_KEYWORDS).filter(function(tag){
-      return CATEGORY_KEYWORDS[tag].some(function(kw){ return t.indexOf(kw) !== -1; });
-    });
-    return { targets: targets, categories: categories };
-  }
-
-  function loadScriptOnce(src){
-    return new Promise(function(resolve, reject){
-      var s = document.createElement('script');
-      s.src = src; s.onload = resolve; s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
-  var pdfjsReady = null, tesseractReady = null;
-  function ensurePdfJs(){
-    if(!pdfjsReady){
-      pdfjsReady = loadScriptOnce(PDFJS_URL).then(function(){
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-      });
-    }
-    return pdfjsReady;
-  }
-  function ensureTesseract(){
-    if(!tesseractReady) tesseractReady = loadScriptOnce(TESSERACT_URL);
-    return tesseractReady;
-  }
-
-  function extractPdfText(file){
-    return ensurePdfJs().then(function(){
-      return file.arrayBuffer();
-    }).then(function(buf){
-      return window.pdfjsLib.getDocument({ data: buf }).promise;
-    }).then(function(pdf){
-      var pagePromises = [];
-      for(var i = 1; i <= pdf.numPages; i++){
-        pagePromises.push(pdf.getPage(i).then(function(page){
-          return page.getTextContent();
-        }).then(function(tc){
-          return tc.items.map(function(it){ return it.str; }).join(' ');
-        }));
-      }
-      return Promise.all(pagePromises);
-    }).then(function(pageTexts){
-      return pageTexts.join('\n');
-    });
-  }
-
-  function extractImageText(file){
-    return ensureTesseract().then(function(){
-      return window.Tesseract.recognize(file, 'kor+eng');
-    }).then(function(result){
-      return result.data.text;
-    });
-  }
-
-  var uploadStatusEl = document.getElementById('uploadStatus');
-  function setUploadStatus(msg, isError){
-    uploadStatusEl.hidden = false;
-    uploadStatusEl.textContent = msg;
-    uploadStatusEl.classList.toggle('error', !!isError);
-  }
-
-  // ---------- Best-effort field guessing from extracted text ----------
-  function guessTitle(text){
-    var lines = (text || '').split(/\n+/).map(function(l){ return l.trim(); }).filter(function(l){ return l.length >= 4; });
-    return lines.length ? lines[0].slice(0, 120) : '';
-  }
-  function normalizeDateStr(s){
-    var m = s.match(/(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
-    if(!m) return null;
-    var mo = ('0' + m[2]).slice(-2), d = ('0' + m[3]).slice(-2);
-    return m[1] + '-' + mo + '-' + d;
-  }
-  function guessDateRange(text){
-    var matches = (text || '').match(/\d{4}[.\-\/]\d{1,2}[.\-\/]\d{1,2}/g) || [];
-    var norm = matches.map(normalizeDateStr).filter(Boolean);
-    return { start: norm[0] || '', end: norm[1] || '' };
-  }
-  function guessUrl(text){
-    var m = (text || '').match(/https?:\/\/[^\s"'<>]+/);
-    return m ? m[0].replace(/[),.]+$/, '') : '';
-  }
-
-  // ---------- Review-and-submit form ----------
-  var reviewState = { target: new Set(), category: new Set() };
-
-  function buildRvChips(container, metaList, key){
-    container.innerHTML = metaList.map(function(m){
-      var tag = m[0];
-      var on = reviewState[key].has(tag);
-      return '<button type="button" class="rv-chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-key="' + key + '" data-tag="' + tag + '">' + tag + '</button>';
-    }).join('');
-  }
-  function renderRvChips(){
-    buildRvChips(document.getElementById('rvTargetChips'), TARGET_META, 'target');
-    buildRvChips(document.getElementById('rvCategoryChips'), CATEGORY_META, 'category');
-  }
-  document.getElementById('reviewForm').addEventListener('click', function(e){
-    var chip = e.target.closest('.rv-chip');
-    if(!chip) return;
-    var key = chip.getAttribute('data-key'), tag = chip.getAttribute('data-tag');
-    if(reviewState[key].has(tag)) reviewState[key]['delete'](tag); else reviewState[key].add(tag);
-    renderRvChips();
-    var again = document.querySelector('.rv-chip[data-key="' + key + '"][data-tag="' + tag + '"]');
-    if(again) again.focus({ preventScroll: true });
-  });
-
-  function showReviewForm(text){
-    var found = extractKeywordTags(text);
-    reviewState.target = new Set(found.targets);
-    reviewState.category = new Set(found.categories);
-    var dates = guessDateRange(text);
-    document.getElementById('rvTitle').value = guessTitle(text);
-    document.getElementById('rvOrg').value = '';
-    document.getElementById('rvUrl').value = guessUrl(text);
-    document.getElementById('rvStart').value = dates.start;
-    document.getElementById('rvEnd').value = dates.end;
-    renderRvChips();
-    var form = document.getElementById('reviewForm');
-    form.hidden = false;
-    scrollToEl(form, 'start');
-    move(form, [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE });
-    setUploadStatus('내용을 불러왔어요. 아래에서 확인하고 등록해주세요.');
-  }
-
-  document.getElementById('rvCancel').addEventListener('click', function(){
-    document.getElementById('reviewForm').hidden = true;
-    uploadStatusEl.hidden = true;
-  });
-
-  document.getElementById('rvSubmit').addEventListener('click', function(){
-    var title = document.getElementById('rvTitle').value.trim();
-    var org = document.getElementById('rvOrg').value.trim();
-    var url = document.getElementById('rvUrl').value.trim();
-    var start = document.getElementById('rvStart').value;
-    var end = document.getElementById('rvEnd').value;
-
-    if(!title){ setUploadStatus('사업명을 입력해주세요.', true); return; }
-    if(!start || !end){ setUploadStatus('접수 시작·종료일을 모두 입력해주세요.', true); return; }
-    if(start > end){ setUploadStatus('접수 종료일이 시작일보다 빠를 수 없어요.', true); return; }
-
-    setUploadStatus('등록하고 있어요…');
-    fetch(API_BASE + '/api/programs', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        title: title, org: org, url: url, start: start, end: end,
-        target: Array.from(reviewState.target), category: Array.from(reviewState.category)
-      })
-    }).then(function(res){
-      if(!res.ok) throw new Error('bad_status');
-      return res.json();
-    }).then(function(){
-      document.getElementById('reviewForm').hidden = true;
-      setUploadStatus('등록됐어요! 목록에 반영했어요.');
-      loadUserPrograms();
-    }).catch(function(){
-      setUploadStatus('등록에 실패했어요. 이 페이지가 snwc.netlify.app 에서 열려 있는지 확인해주세요.', true);
-    });
-  });
-
   var TITLE_STOP = /^(지원사업|공모사업|공모|모집|안내|신청|지원|사업|참여|기관|대상|프로젝트)$/;
   function titleTokens(t){
     return String(t || '').replace(/[「」『』\[\]()（）<>＜＞'"“”‘’·,.]/g, ' ').split(/\s+/).filter(function(w){
@@ -1529,7 +1235,7 @@
       if (merged.some(function(q){ return isDuplicate(q, p); })) return;
       merged.push(p);
     });
-    PROGRAMS = merged.concat(userItems);
+    PROGRAMS = merged;
     PROGRAMS.forEach(function(p, i){ p.id = i; });
     openPrograms = PROGRAMS.filter(function(p){ return isOpen(p, today); });
     flagNew();
@@ -1537,26 +1243,6 @@
     renderFilters();
     renderResults();
   }
-
-  function loadUserPrograms(){
-    fetch(API_BASE + '/api/programs').then(function(res){
-      return res.ok ? res.json() : [];
-    }).then(function(list){
-      if(!Array.isArray(list)) return;
-      userItems = list.map(function(u){
-        return {
-          source: 'user',
-          title: u.title, org: u.org, url: u.url,
-          start: u.start, end: u.end,
-          added: u.addedAt && !isNaN(Date.parse(u.addedAt)) ? updatedLabel(u.addedAt).slice(0, 10) : '',
-          target: Array.isArray(u.target) ? u.target : [],
-          category: Array.isArray(u.category) ? u.category : []
-        };
-      });
-      rebuildPrograms();
-    }).catch(function(){ /* static list stays as-is */ });
-  }
-  loadUserPrograms();
 
   var ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
   function updatedLabel(iso){
@@ -1673,64 +1359,6 @@
     });
   });
 
-  document.getElementById('fileInput').addEventListener('change', function(e){
-    var file = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if(!file) return;
-
-    var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-    var isImage = file.type.indexOf('image/') === 0;
-    if(!isPdf && !isImage){
-      setUploadStatus('PDF 또는 이미지(JPG·PNG) 파일만 지원해요.', true);
-      return;
-    }
-
-    setUploadStatus((isPdf ? 'PDF' : '이미지') + '를 분석하고 있어요…');
-    var extract = isPdf ? extractPdfText(file) : extractImageText(file);
-    extract.then(showReviewForm).catch(function(){
-      setUploadStatus('파일을 읽는 중 문제가 발생했어요. 다른 파일로 시도해보세요.', true);
-    });
-  });
-
-  var pasteBox = document.getElementById('pasteBox');
-  pasteBox.addEventListener('paste', function(e){
-    e.preventDefault();
-    var cd = e.clipboardData || window.clipboardData;
-    if(!cd){ pasteBox.textContent = ''; return; }
-    var items = cd.items || [];
-    var imageItem = null;
-    for(var i = 0; i < items.length; i++){
-      if(items[i].type && items[i].type.indexOf('image/') === 0){ imageItem = items[i]; break; }
-    }
-    if(imageItem){
-      var file = imageItem.getAsFile();
-      pasteBox.textContent = '';
-      setUploadStatus('붙여넣은 이미지를 분석하고 있어요…');
-      extractImageText(file).then(showReviewForm).catch(function(){
-        setUploadStatus('이미지를 읽는 중 문제가 발생했어요.', true);
-      });
-      return;
-    }
-    var text = cd.getData('text/plain');
-    pasteBox.textContent = '';
-    if(text && text.trim()){
-      setUploadStatus('붙여넣은 텍스트를 분석하고 있어요…');
-      showReviewForm(text);
-    } else {
-      setUploadStatus('붙여넣은 내용이 비어있어요.', true);
-    }
-  });
-  pasteBox.addEventListener('keydown', function(e){
-    if(e.key === 'Enter' && !e.shiftKey){
-      e.preventDefault();
-      var text = pasteBox.textContent.trim();
-      pasteBox.textContent = '';
-      if(text){
-        setUploadStatus('입력한 내용을 분석하고 있어요…');
-        showReviewForm(text);
-      }
-    }
-  });
 </script>
 </body>
 </html>
