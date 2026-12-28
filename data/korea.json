@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-28T02:40:00.507Z",
- "date": "2026-12-28",
+ "updatedAt": "2026-12-28T23:06:14.883Z",
+ "date": "2026-12-29",
  "items": [
   {
    "source": "bokji",
@@ -138,6 +138,23 @@
    ],
    "fetchedAt": "2026-12-28",
    "firstSeen": "2026-12-28"
+  },
+  {
+   "source": "bokji",
+   "title": "청년 예술가 도전 프로젝트 BOOST 100",
+   "org": "MnJ문화복지재단",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33396",
+   "posted": "2026-12-28",
+   "start": "2026-12-28",
+   "end": "2027-02-01",
+   "target": [
+    "청년"
+   ],
+   "category": [
+    "심리정서지원"
+   ],
+   "fetchedAt": "2026-12-29",
+   "firstSeen": "2026-12-29"
   },
   {
    "source": "kaswc",
@@ -334,20 +351,6 @@
   },
   {
    "source": "kaswc",
-   "title": "2026년 노년 자살예방 영상 「내 일상의 따뜻한 연결」 온라인 캠페인",
-   "org": "서울시자살예방센터",
-   "url": "https://share.kaswc.or.kr/info2/9911",
-   "start": "2026-12-14",
-   "end": "2026-12-28",
-   "target": [
-    "노인"
-   ],
-   "category": [
-    "기타"
-   ]
-  },
-  {
-   "source": "kaswc",
    "title": "2026 열매가족돌봄 지원사업(예비부모, 양육부모) 대상자 모집",
    "org": "인구보건복지협회",
    "url": "https://share.kaswc.or.kr/info2/9918",
@@ -357,6 +360,19 @@
    "category": [
     "기타"
    ]
+  },
+  {
+   "source": "kaswc",
+   "title": "[안내]「2027년 아산사회복지재단 사회복지사업 공모 안내」",
+   "org": "아산사회복지재단",
+   "url": "https://share.kaswc.or.kr/info2/9942",
+   "start": "2026-12-21",
+   "end": "2027-02-26",
+   "target": [],
+   "category": [
+    "기타"
+   ],
+   "firstSeen": "2026-12-29"
   },
   {
    "source": "saswc",
