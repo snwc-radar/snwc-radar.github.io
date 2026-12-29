@@ -147,6 +147,7 @@
   .board-login input{ width:100%; min-width:0; min-height:44px; padding:7px 12px; font:400 16px/1.4 var(--font); border:1px solid #A5A5AD; border-radius:10px; background:#fff; color:var(--ink); } .board-login .btn{ min-height:44px; } .board-login .board-msg{ grid-column:1/-1; }
   .post-reply{ grid-column:1/-1; margin:6px 0 2px; padding:9px 13px; border-radius:11px; background:#E5F0FE; color:#0A3F7D; white-space:pre-wrap; }
   .talk{ display:none; }
+  #homeTitle{ font-weight:inherit; text-align:left; } #homeRow{ margin-bottom:18px; }
 
   /* ---------- 필터 목록 ---------- */
   .f-section-title{ margin:0; padding:0 10px 6px; font-size:15px; font-weight:700; color:var(--dim); }
@@ -364,6 +365,7 @@
 
 <div class="app">
   <aside class="sidebar" aria-label="출처와 게시판">
+    <button type="button" class="f-row on" id="homeRow" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span class="f-row-label">홈</span></button>
     <div id="filterPanelDesktop"></div>
     <div id="boardHome">
       <button type="button" class="f-row board-open" aria-pressed="false" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H11L6.5 20v-4H4Z"/></svg><span class="f-row-label">의견 게시판</span><span class="f-row-count tabular"></span></button>
@@ -374,7 +376,7 @@
     <div id="paneTop"></div>
     <header class="navbar" id="navbar">
       <div class="title-block">
-        <h1>지원사업 검색</h1>
+        <h1><button type="button" id="homeTitle">지원사업 검색</button></h1>
         <div class="meta-bar"><span>마지막 수집 <span class="tabular" id="lastUpdated"></span></span><span class="daily">매일 자동 갱신</span></div>
       </div>
 
@@ -425,7 +427,7 @@
       <section class="widget board" id="board" aria-labelledby="boardTitle" hidden>
         <div class="board-head">
           <h2 id="boardTitle" tabindex="-1">의견 게시판</h2>
-          <button type="button" class="btn quiet" id="boardBack">공고 보기</button>
+          <button type="button" class="btn quiet" id="boardBack">홈으로</button>
         </div>
         <form class="board-form" id="boardForm">
           <label>의견<textarea id="boardText" maxlength="500" required placeholder="틀린 정보, 빠진 공고, 바라는 점을 적어 주세요"></textarea></label>
@@ -1421,6 +1423,8 @@
       if(on === !board.hidden) return;
       board.hidden = !on;
       document.body.classList.toggle('on-board', on);
+      $("homeRow").classList.toggle('on', !on);
+      $("homeRow").setAttribute('aria-pressed', on ? 'false' : 'true');
       openers.forEach(function(b){ b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       (wide() ? $("pane") : window).scrollTo(0, 0);
       if(on) $("boardTitle").focus({ preventScroll: true });
@@ -1432,7 +1436,9 @@
     openers.forEach(function(b){ b.hidden = false; b.addEventListener('click', function(){ location.hash = 'board'; }); });
     window.addEventListener('hashchange', fromHash);
     window.addEventListener('popstate', fromHash);
-    $("boardBack").addEventListener('click', leave);
+    ["boardBack", "homeRow", "homeTitle"].forEach(function(id){
+      $(id).addEventListener('click', function(){ leave(); (wide() ? $("pane") : window).scrollTo(0, 0); });
+    });
     desktopPanel.addEventListener('click', leave);
     mobilePanel.addEventListener('click', leave);
 
