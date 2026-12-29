@@ -334,6 +334,18 @@
   .ios-alert-msg{ margin:6px 0 18px; font-size:14px; }
   .ios-alert .btn{ width:100%; min-height:44px; }
 
+  /* 휴대폰: 고른 뒤 화면 아래에서 올라와 목록으로 내려 주는 버튼 */
+  .see-list{ display:none; }
+  @media (max-width:900px){
+    .see-list{
+      position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:40; display:inline-flex; align-items:center; gap:8px; min-height:50px; padding:0 24px;
+      border-radius:25px; background:var(--blue); color:#fff; font-size:17px; font-weight:700; white-space:nowrap; box-shadow:0 8px 24px -6px rgba(0,60,140,.55);
+      transform:translate(-50%,90px); visibility:hidden; transition:transform .42s var(--spring), visibility 0s .42s;
+    }
+    .see-list.show{ transform:translate(-50%,0); visibility:visible; transition:transform .42s var(--spring), visibility 0s; }
+    .see-list:active{ background:var(--blue-ink); }
+    body:has(.see-list.show) .toast{ bottom:calc(82px + env(safe-area-inset-bottom)); }
+  }
   .toast{
     position:fixed; left:50%; bottom:calc(36px + env(safe-area-inset-bottom)); z-index:70; width:max-content; max-width:calc(100vw - 32px);
     padding:11px 20px; border-radius:22px; background:rgba(40,40,44,.92); color:#fff; font-size:14px; font-weight:500; text-align:center;
@@ -356,7 +368,7 @@
   }
   @media print{
     body{ height:auto; overflow:visible; padding:0; background:none; } .app{ display:block; height:auto; overflow:visible; box-shadow:none; }
-    .pane{ overflow:visible; background:none; } .sidebar, .board, .picks, .today-line, .card-actions, .segmented, .navbar-actions{ display:none; } .card{ break-inside:avoid; }
+    .pane{ overflow:visible; background:none; } .sidebar, .see-list, .board, .picks, .today-line, .card-actions, .segmented, .navbar-actions{ display:none; } .card{ break-inside:avoid; }
   }
   #paneTop{ height:1px; margin-bottom:-1px; }
 </style>
@@ -448,6 +460,8 @@
     </div>
   </div>
 </div>
+
+<button type="button" class="see-list" id="seeList"><span></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><polyline points="6,13 12,19 18,13"/></svg></button>
 
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
 <div class="sheet" id="filterSheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -1092,6 +1106,27 @@
       (sub ? '<p class="group-more">' + sub + '</p>' : '') +
       '<div class="rows">' + list.map(function(p, i){ return rowHTML(p, at + i, note(p)); }).join('') + '</div></section>';
   }
+  // ---------- 휴대폰: 고른 결과로 내려가기 ----------
+  // 목록이 화면 아래에 있어 결과가 바뀐 것이 안 보일 때만 버튼을 올립니다
+  var seeCount = 0, listInView = false;
+  function updateSee(){
+    $("seeList").querySelector('span').textContent = seeCount ? seeCount + '건 보기' : '결과 보기';
+    $("seeList").classList.toggle('show', !listInView && !!(state.category.size || state.target.size) && !document.body.classList.contains('on-board'));
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){
+      var e = en[en.length - 1];
+      listInView = e.isIntersecting || e.boundingClientRect.top < 0;
+      updateSee();
+    }, { rootMargin: '0px 0px -40% 0px' }).observe($("listTop"));
+  } else listInView = true;
+  $("seeList").addEventListener('click', function(){
+    scrollToEl($("listTop"), 'start');
+    document.querySelectorAll('#cards [data-k]').forEach(function(c, i){
+      if(i < 5) move(c, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 220 + i * 60, easing: EASE, fill: 'backwards' });
+    });
+  });
+
   function renderResults(byPerson){
     fixTypes();
     assignKeys(PROGRAMS);
@@ -1113,6 +1148,8 @@
     $("picked").textContent = words;
     $("clearPicks").hidden = filterTotal() === 0;
     countTo('shown', $("countNum"), shown.length);
+    seeCount = shown.length;
+    updateSee();
     $("soonNote").textContent = soon.length ? '접수 예정 ' + soon.length + '건' : '';
     $("sheetDone").textContent = currentList.length ? '목록 보기' : '완료';
     renderSummary();
@@ -1423,6 +1460,7 @@
       if(on === !board.hidden) return;
       board.hidden = !on;
       document.body.classList.toggle('on-board', on);
+      updateSee();
       $("homeRow").classList.toggle('on', !on);
       $("homeRow").setAttribute('aria-pressed', on ? 'false' : 'true');
       openers.forEach(function(b){ b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
