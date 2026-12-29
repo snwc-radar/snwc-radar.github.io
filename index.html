@@ -1399,14 +1399,26 @@
 
     function render(){
       $("boardList").innerHTML = posts.slice(0, showAll ? posts.length : FEW).map(function(p){
-        return '<li><div class="board-by"><b>' + esc(p.name) + '</b><span class="tabular">' + esc(updatedLabel(p.at).slice(0, 10).replace(/-/g, '.')) + '</span></div>' +
+        return '<li data-at="' + esc(p.at) + '"><div class="board-by"><b>' + esc(p.name) + '</b><span class="tabular">' + esc(updatedLabel(p.at).slice(0, 10).replace(/-/g, '.')) + '</span></div>' +
           '<p class="board-text">' + esc(p.text) + '</p>' +
           (p.reply ? '<p class="board-reply"><b>답변</b> ' + esc(p.reply) + '</p>' : '') + '</li>';
       }).join('') || '<li class="board-hint">첫 의견을 남겨 주세요.</li>';
       more.hidden = posts.length <= FEW;
       more.textContent = showAll ? '접기' : '의견 ' + (posts.length - FEW) + '개 더 보기';
     }
-    more.addEventListener('click', function(){ showAll = !showAll; render(); });
+    // 목록을 먼저 다 바꾼 뒤, 새로 보이는 글은 떠오르고 밀려난 글은 있던 자리에서 내려오게 합니다
+    function renderMoving(){
+      var items = function(){ return Array.from(board.querySelectorAll('.board-list li[data-at]')); };
+      var was = {}, late = 0;
+      items().forEach(function(li){ was[li.dataset.at] = li.offsetTop; });
+      render();
+      items().forEach(function(li){
+        var before = was[li.dataset.at];
+        if(before === undefined) move(li, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: Math.min(late++ * 30, 200), easing: EASE, fill: 'backwards' });
+        else if(before !== li.offsetTop) move(li, [{ transform: 'translateY(' + (before - li.offsetTop) + 'px)' }, { transform: 'none' }], { duration: 240, easing: EASE });
+      });
+    }
+    more.addEventListener('click', function(){ showAll = !showAll; renderMoving(); });
     function read(res){ if(!res.ok) throw new Error('bad_status'); return res.json(); }
     function fail(text){ msg.textContent = text; msg.hidden = false; }
 
@@ -1424,7 +1436,7 @@
         if(!d.ok) return fail(ERRORS[d.error] || '올리지 못했어요. 잠시 후 다시 눌러 주세요.');
         posts = d.posts || [];
         $("boardText").value = '';
-        render();
+        renderMoving();
         showToast('의견을 올렸어요');
       }).catch(function(){
         fail('올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
