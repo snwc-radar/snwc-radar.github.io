@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T04:11:49.929Z",
- "date": "2026-12-29",
+ "updatedAt": "2026-12-29T16:28:55.085Z",
+ "date": "2026-12-30",
  "items": [
   {
    "source": "holt",
@@ -31,6 +31,22 @@
    "category": [
     "위기긴급지원"
    ]
+  },
+  {
+   "source": "holt",
+   "title": "자립준비청년 대학·대학원 고등교육 통합지원사업 '드림플러스' 6기 참여자 모집",
+   "org": "홀트아동복지회",
+   "url": "https://love.holt.or.kr/request_support/holt-children-services-independent-youth-dream-plus-2027-2/",
+   "start": "2027-01-01",
+   "end": "2027-01-20",
+   "target": [
+    "아동",
+    "청소년"
+   ],
+   "category": [
+    "자립지원"
+   ],
+   "firstSeen": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -236,15 +252,16 @@
    "org": "대구사회복지공동모금회",
    "url": "https://kpang.kr/2026120801/",
    "origin": "https://proposal.chest.or.kr/",
+   "posted": "2026-12-08",
    "start": "2026-12-07",
    "end": "2027-01-05",
    "target": [
     "아동"
    ],
    "category": [
-    "기타"
+    "의료비"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -252,13 +269,14 @@
    "org": "대구사회복지공동모금회",
    "url": "https://kpang.kr/2026120802/",
    "origin": "https://proposal.chest.or.kr/",
+   "posted": "2026-12-08",
    "start": "2026-12-07",
    "end": "2027-01-05",
    "target": [],
    "category": [
     "물품지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -266,6 +284,7 @@
    "org": "재단법인 빛이나",
    "url": "https://kpang.kr/2026120903/",
    "origin": "https://www.shiny.or.kr/42/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176894917&t=board",
+   "posted": "2026-12-09",
    "start": "2026-12-07",
    "end": "2027-01-05",
    "target": [
@@ -274,7 +293,7 @@
    "category": [
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -282,6 +301,7 @@
    "org": "국립나주숲체원 국립화순치유의숲",
    "url": "https://kpang.kr/2026121001/",
    "origin": "https://www.fowi.or.kr/user/bbs/bbsView.do?bbsManageId=12&bbsId=9414",
+   "posted": "2026-12-10",
    "start": "2026-12-09",
    "end": "2027-03-20",
    "target": [
@@ -293,7 +313,7 @@
     "교육비",
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -301,6 +321,7 @@
    "org": "재단법인 빛이나",
    "url": "https://kpang.kr/2026121002/",
    "origin": "https://www.shiny.or.kr/42/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176894917&t=board",
+   "posted": "2026-12-10",
    "start": "2026-12-07",
    "end": "2027-01-05",
    "target": [
@@ -309,7 +330,7 @@
    "category": [
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -317,6 +338,7 @@
    "org": "KBS강태원복지재단",
    "url": "https://kpang.kr/2026121003/",
    "origin": "https://www.kbsktw.com/",
+   "posted": "2026-12-10",
    "start": "2026-12-08",
    "end": "2026-12-30",
    "target": [
@@ -327,7 +349,7 @@
     "자립지원",
     "물품지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -335,13 +357,14 @@
    "org": "삼성꿈장학재단",
    "url": "https://kpang.kr/2026121402/",
    "origin": "https://www.sdream.or.kr/portal/information/boardView?boardId=BBS26000000000748658&bbsDivCd=BBSDC01",
+   "posted": "2026-12-14",
    "start": "2026-12-10",
    "end": "2027-01-11",
    "target": [],
    "category": [
     "교육비"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -349,7 +372,8 @@
    "org": "밀알복지재단",
    "url": "https://kpang.kr/2026121404/",
    "origin": "https://www.miral.org/news/notice.do?mode=view&postIdx=207978&page=1&keyword=",
-   "start": "2026-12-28",
+   "posted": "2026-12-14",
+   "start": "2026-12-14",
    "end": "2099-12-31",
    "target": [
     "아동",
@@ -360,7 +384,7 @@
     "의료비",
     "주거비"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -383,6 +407,7 @@
    "org": "우리금융미래재단",
    "url": "https://kpang.kr/2026122402/",
    "origin": "https://www.miral.org/news/notice.do?mode=view&postIdx=208162&page=1&keyword=",
+   "posted": "2026-12-24",
    "start": "2026-12-24",
    "end": "2027-01-07",
    "target": [
@@ -391,9 +416,10 @@
    ],
    "category": [
     "생계비",
-    "자립지원"
+    "자립지원",
+    "의료비"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -401,13 +427,14 @@
    "org": "함께일하는재단",
    "url": "https://kpang.kr/2026122403/",
    "origin": "https://hamkke.org/archives/business/53420",
-   "start": "2026-12-31",
+   "posted": "2026-12-24",
+   "start": "2026-12-24",
    "end": "2026-12-31",
    "target": [],
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "kpang",
@@ -415,7 +442,8 @@
    "org": "우리금융미래재단, 세이브더칠드런 서울지역본부",
    "url": "https://kpang.kr/2026122404/",
    "origin": "https://bokji.net/not/biz/01_01.bokji",
-   "start": "2027-01-22",
+   "posted": "2026-12-24",
+   "start": "2026-12-24",
    "end": "2027-01-22",
    "target": [
     "아동",
@@ -425,7 +453,7 @@
     "의료비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   }
  ],
  "errors": {}
