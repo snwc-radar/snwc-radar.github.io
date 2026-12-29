@@ -139,6 +139,12 @@
   .board-list{ list-style:none; margin:0; padding:0; }
   .post{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 18px; padding:13px 2px; border-bottom:1px solid var(--hair); font-size:15px; line-height:1.6; }
   .post-text{ margin:0; white-space:pre-wrap; } .post-at{ font-size:14px; color:var(--dim); }
+  .post-side{ display:flex; align-items:baseline; gap:12px; } .post-del{ min-height:32px; font-size:14px; font-weight:600; color:#A31D10; }
+  .post-done{ justify-self:start; padding:1px 9px; border-radius:7px; background:#DDF3E2; color:#17592B; font-size:13px; font-weight:600; white-space:nowrap; }
+  .post-check{ display:inline-flex; align-items:center; gap:7px; min-height:32px; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; } .post-check input{ width:18px; height:18px; margin:0; accent-color:var(--blue); }
+  .board-key{ margin-top:14px; min-height:44px; font-size:14px; font-weight:500; color:var(--blue-ink); }
+  .board-login{ display:grid; grid-template-columns:minmax(0,260px) auto; justify-content:start; align-items:end; gap:8px; } .board-login label{ display:grid; gap:5px; font-size:14px; font-weight:600; }
+  .board-login input{ width:100%; min-width:0; min-height:44px; padding:7px 12px; font:400 16px/1.4 var(--font); border:1px solid #A5A5AD; border-radius:10px; background:#fff; color:var(--ink); } .board-login .btn{ min-height:44px; } .board-login .board-msg{ grid-column:1/-1; }
   .post-reply{ grid-column:1/-1; margin:6px 0 2px; padding:9px 13px; border-radius:11px; background:#E5F0FE; color:#0A3F7D; white-space:pre-wrap; }
   .talk{ display:none; }
 
@@ -271,7 +277,7 @@
     .tile .pick-name{ font-size:18px; } .tile .pick-new{ align-self:flex-start; }
   }
   @media (max-width:640px){
-    .board{ padding:16px 14px; } .post{ grid-template-columns:minmax(0,1fr); } .post-at{ grid-row:1; font-size:13px; }
+    .board{ padding:16px 14px; } .post{ grid-template-columns:minmax(0,1fr); } .post-side{ grid-row:1; justify-content:space-between; } .post-at{ font-size:13px; } .post-del{ min-height:44px; margin:-10px 0; }
     .refresh-btn span, .daily{ display:none; }
     .title-block h1{ font-size:19px; }
     .count-label{ line-height:1.35; } .soon-note{ display:block; margin:0; font-size:13px; }
@@ -429,6 +435,12 @@
         </form>
         <p class="board-count" id="boardCount" role="status"></p>
         <ul class="board-list" id="boardList"></ul>
+        <button type="button" class="board-key" id="boardKey" aria-controls="boardLogin">관리자</button>
+        <form class="board-login" id="boardLogin" hidden>
+          <label>관리자 암호<input type="password" id="boardPass" autocomplete="current-password" required></label>
+          <button type="submit" class="btn primary" id="boardEnter">확인</button>
+          <p class="board-msg" id="loginMsg" role="alert" hidden></p>
+        </form>
       </section>
       <footer class="note">본 목록은 각 기관 공고 페이지를 자동으로 요약·정리한 것으로 표기 오류가 있을 수 있습니다. 신청 전 반드시 "공고 보기"에서 원문과 정확한 접수기간·자격요건을 확인하세요. 지원 종류와 대상은 제목과 공고 내용을 바탕으로 자동 분류되어 실제 조건과 다를 수 있습니다.</footer>
     </div>
@@ -1390,8 +1402,18 @@
       short: '내용을 두 글자 이상 적어 주세요.',
       long: '500자까지 쓸 수 있어요. 조금 줄여 주세요.',
       private: '전화번호나 주민등록번호가 들어 있어요. 지우고 다시 올려 주세요.',
-      busy: '지금 글이 많이 올라오고 있어요. 1분 뒤 다시 눌러 주세요.'
+      busy: '지금 글이 많이 올라오고 있어요. 1분 뒤 다시 눌러 주세요.',
+      denied: '암호가 맞지 않아요. 다시 입력해 주세요.',
+      locked: '암호가 여러 번 맞지 않아 잠시 막혔어요. 10분 뒤 다시 해 주세요.',
+      nokey: '관리자 암호가 아직 정해지지 않았어요. Apps Script의 스크립트 속성에 ADMIN_KEY를 8자 이상으로 넣어 주세요.'
     };
+    // 이 브라우저에서 올린 글의 삭제키. 다른 사람에게는 보이지 않는다
+    var MINE = 'welfareRadarMyPosts', mine = {};
+    try { mine = JSON.parse(localStorage.getItem(MINE)) || {}; } catch(e) {}
+    function keepMine(){ try { localStorage.setItem(MINE, JSON.stringify(mine)); } catch(e) {} }
+    // 관리자 암호는 이 탭을 닫을 때까지만 기억한다
+    var ADMIN = 'welfareRadarAdmin', admin = '';
+    try { admin = sessionStorage.getItem(ADMIN) || ''; } catch(e) {}
     function show(el, text){ el.textContent = text; el.hidden = !text; }
     function read(res){ if(!res.ok) throw new Error('bad_status'); return res.json(); }
 
@@ -1415,11 +1437,15 @@
     mobilePanel.addEventListener('click', leave);
 
     function render(){
+      if(!posts) return;
       list.innerHTML = posts.map(function(p){
-        return '<li class="post" data-id="' + esc(p.at) + '"><p class="post-text">' + esc(p.text) + '</p><span class="post-at tabular">' + esc(updatedLabel(p.at).replace(/-/g, '.')) + '</span>' +
+        return '<li class="post" data-id="' + esc(p.at) + '"><p class="post-text">' + esc(p.text) + '</p><div class="post-side"><span class="post-at tabular">' + esc(updatedLabel(p.at).replace(/-/g, '.')) + '</span>' +
+          (admin ? '<label class="post-check"><input type="checkbox"' + (p.done ? ' checked' : '') + '>처리 완료</label>' : p.done ? '<span class="post-done">처리 완료</span>' : '') +
+          (admin || mine[p.at] ? '<button type="button" class="post-del">삭제</button>' : '') + '</div>' +
           (p.reply ? '<p class="post-reply"><b>답변</b> ' + esc(p.reply) + '</p>' : '') + '</li>';
       }).join('');
       $("boardCount").textContent = posts.length ? '의견 ' + posts.length + '건' : '아직 의견이 없어요. 첫 의견을 남겨 주세요.';
+      $("boardKey").textContent = admin ? '관리자 모드 끝내기' : '관리자';
       openers[0].querySelector('.f-row-count').textContent = posts.length || '';
     }
     // 먼저 다 바꾼 뒤, 새 글은 떠오르고 밀려난 글은 있던 자리에서 내려오게 합니다
@@ -1447,10 +1473,12 @@
       show(msg, '');
       send.disabled = true;
       send.textContent = '올리는 중…';
+      var token = window.crypto && crypto.randomUUID ? crypto.randomUUID() : '';
       // 문자열로 보내면 text/plain이라 구글이 막는 사전 확인 요청이 생기지 않는다
-      fetch(BOARD_URL, { method: 'POST', body: JSON.stringify({ text: $("boardText").value, site: $("boardSite").value }) }).then(read).then(function(d){
+      fetch(BOARD_URL, { method: 'POST', body: JSON.stringify({ text: $("boardText").value, site: $("boardSite").value, token: token }) }).then(read).then(function(d){
         if(!d.ok) return show(msg, ERRORS[d.error] || '올리지 못했어요. 잠시 후 다시 눌러 주세요.');
         posts = d.posts || [];
+        if(d.at && token){ mine[d.at] = token; keepMine(); }
         form.reset();
         renderMoving();
         showToast('의견을 올렸어요');
@@ -1458,6 +1486,72 @@
         send.disabled = false;
         send.textContent = '의견 남기기';
       });
+    });
+    list.addEventListener('click', function(e){
+      var btn = e.target.closest('.post-del');
+      if(!btn) return;
+      if(!btn.dataset.sure){
+        btn.dataset.sure = '1';
+        btn.textContent = '한 번 더 누르면 지워져요';
+        setTimeout(function(){ if(!btn.disabled){ delete btn.dataset.sure; btn.textContent = '삭제'; } }, 4000);
+        return;
+      }
+      var at = btn.closest('.post').dataset.id;
+      btn.disabled = true;
+      btn.textContent = '지우는 중…';
+      fetch(BOARD_URL, { method: 'POST', body: JSON.stringify(mine[at] ? { action: 'delete', at: at, token: mine[at] } : { action: 'delete', at: at, key: admin }) }).then(read).then(function(d){
+        if(!d.ok) throw new Error(d.error);
+        delete mine[at];
+        keepMine();
+        posts = d.posts || [];
+        renderMoving();
+        $("boardTitle").focus({ preventScroll: true });
+        showToast('의견을 지웠어요');
+      }).catch(function(){
+        btn.disabled = false;
+        delete btn.dataset.sure;
+        btn.textContent = '삭제';
+        showToast('지우지 못했어요. 잠시 후 다시 눌러 주세요');
+      });
+    });
+    list.addEventListener('change', function(e){
+      var box = e.target, on = box.checked;
+      box.disabled = true;
+      fetch(BOARD_URL, { method: 'POST', body: JSON.stringify({ action: 'done', at: box.closest('.post').dataset.id, done: on, key: admin }) }).then(read).then(function(d){
+        if(!d.ok) throw new Error(d.error);
+        posts = d.posts || [];
+        render();
+        showToast(on ? '처리 완료로 표시했어요' : '처리 완료를 풀었어요');
+      }).catch(function(){
+        box.disabled = false;
+        box.checked = !on;
+        showToast('저장하지 못했어요. 다시 눌러 주세요');
+      });
+    });
+    function setAdmin(key){
+      admin = key;
+      try { key ? sessionStorage.setItem(ADMIN, key) : sessionStorage.removeItem(ADMIN); } catch(e) {}
+      render();
+    }
+    $("boardKey").addEventListener('click', function(){
+      if(admin){ setAdmin(''); showToast('관리자 모드를 끝냈어요'); return; }
+      $("boardLogin").hidden = !$("boardLogin").hidden;
+      if(!$("boardLogin").hidden) $("boardPass").focus();
+    });
+    $("boardLogin").addEventListener('submit', function(e){
+      e.preventDefault();
+      var key = $("boardPass").value, btn = $("boardEnter");
+      show($("loginMsg"), '');
+      btn.disabled = true;
+      fetch(BOARD_URL, { method: 'POST', body: JSON.stringify({ action: 'login', key: key }) }).then(read).then(function(d){
+        // 예전 저장 코드는 login을 모르고 글로 받아 '짧다'고 답한다
+        if(!d.ok) return show($("loginMsg"), d.error === 'short' ? '구글 쪽 코드를 새 버전으로 배포해야 쓸 수 있어요.' : ERRORS[d.error] || '확인하지 못했어요. 다시 눌러 주세요.');
+        posts = d.posts || [];
+        $("boardPass").value = '';
+        $("boardLogin").hidden = true;
+        setAdmin(key);
+        showToast('관리자 모드예요');
+      }).catch(function(){ show($("loginMsg"), '확인하지 못했어요. 인터넷 연결을 확인해 주세요.'); }).then(function(){ btn.disabled = false; });
     });
     fromHash();
   })();
