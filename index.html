@@ -582,8 +582,7 @@
   var scrapedItems = [];
   var koreaItems = [];
   var addedByUrl = {};
-  var scrapedUpdatedAt = null;
-  var scrapedDate = '';
+  var collectedAt = []; // GitHub과 국내 컴퓨터가 수집한 시각
 
   function parseDate(s){ var parts = s.split("-").map(Number); return new Date(parts[0], parts[1]-1, parts[2]); }
   function startOfToday(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
@@ -1361,15 +1360,16 @@
     });
   }
   function applyScraped(data){
-    scrapedUpdatedAt = data.updatedAt || null;
-    scrapedDate = data.date || '';
+    collectedAt.push(data.updatedAt);
     scrapedItems = cleanItems(data.items);
     showUpdated();
     rebuildPrograms();
   }
   function showUpdated(){
-    document.getElementById('lastUpdated').textContent =
-      (scrapedUpdatedAt && scrapedDate >= LAST_UPDATED) ? updatedLabel(scrapedUpdatedAt) : LAST_UPDATED;
+    // 여러 수집 중 가장 최근 시각. 아침 작업(LAST_UPDATED)은 날짜만 있어서 그보다 늦은 기록이 없으면 날짜만 보인다
+    var latest = Math.max.apply(null, collectedAt.map(function(t){ return Date.parse(t) || 0; }).concat(0));
+    var label = latest ? updatedLabel(new Date(latest).toISOString()) : '';
+    document.getElementById('lastUpdated').textContent = label.slice(0, 10) >= LAST_UPDATED ? label : LAST_UPDATED;
   }
   // 배포된 index.html 안의 PROGRAMS 배열을 코드 실행 없이 JSON으로 바꿔 읽는다.
   function parsePublishedPage(html){
@@ -1406,7 +1406,7 @@
   // 국내 컴퓨터에서 수집한 자료: tools/local-scrape.mjs
   function loadKorea(){
     return loadData('korea.json').then(function(data){
-      if (data) { koreaItems = cleanItems(data.items); rebuildPrograms(); }
+      if (data) { collectedAt.push(data.updatedAt); koreaItems = cleanItems(data.items); showUpdated(); rebuildPrograms(); }
     });
   }
   loadKorea();
