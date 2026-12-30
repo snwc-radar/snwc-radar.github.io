@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-28T23:06:14.883Z",
- "date": "2026-12-29",
+ "updatedAt": "2026-12-30T00:11:24.051Z",
+ "date": "2026-12-30",
  "items": [
   {
    "source": "bokji",
@@ -40,7 +40,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "bokji",
@@ -73,7 +73,7 @@
     "의료비",
     "위기긴급지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "bokji",
@@ -92,7 +92,7 @@
     "교육비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "bokji",
@@ -120,7 +120,7 @@
    "category": [
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "bokji",
@@ -136,7 +136,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-28",
+   "fetchedAt": "2026-12-30",
    "firstSeen": "2026-12-28"
   },
   {
@@ -155,6 +155,27 @@
    ],
    "fetchedAt": "2026-12-29",
    "firstSeen": "2026-12-29"
+  },
+  {
+   "source": "bokji",
+   "title": "자립준비청년 대학·대학원 고등교육 통합지원사업 '드림플러스 6기 모집(~1/20)",
+   "org": "홀트아동복지회",
+   "url": "https://www.bokji.net/not/biz/01_01.bokji?BOARDIDX=33400",
+   "posted": "2026-12-29",
+   "start": "2026-12-29",
+   "end": "2027-01-20",
+   "target": [
+    "아동",
+    "청년"
+   ],
+   "category": [
+    "생계비",
+    "의료비",
+    "주거비",
+    "교육비"
+   ],
+   "fetchedAt": "2026-12-30",
+   "firstSeen": "2026-12-30"
   },
   {
    "source": "kaswc",
@@ -408,7 +429,7 @@
     "교육비",
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-28"
+   "fetchedAt": "2026-12-30"
   },
   {
    "source": "saswc",
@@ -422,7 +443,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-28",
+   "fetchedAt": "2026-12-30",
    "firstSeen": "2026-12-28"
   },
   {
@@ -438,7 +459,7 @@
     "의료비",
     "위기긴급지원"
    ],
-   "fetchedAt": "2026-12-28",
+   "fetchedAt": "2026-12-30",
    "firstSeen": "2026-12-28"
   },
   {
@@ -453,7 +474,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-28",
+   "fetchedAt": "2026-12-30",
    "firstSeen": "2026-12-28"
   }
  ],
