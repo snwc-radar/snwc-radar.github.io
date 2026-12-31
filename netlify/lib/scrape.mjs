@@ -374,7 +374,7 @@ async function scrapeKaswc(today, ctx) {
     for (const it of list || []) {
       if (seen.has(it.id)) continue;
       seen.add(it.id);
-      if (it.start <= today && today <= it.end) open.push(it);
+      if (today <= it.end) open.push(it); // 접수 예정 공고도 화면에 따로 보인다
     }
   }
   const full = await pool(open, 10, async (it) => {
