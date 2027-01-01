@@ -1,37 +1,7 @@
 {
- "updatedAt": "2026-12-31T10:37:55.436Z",
- "date": "2026-12-31",
+ "updatedAt": "2027-01-01T02:40:11.348Z",
+ "date": "2027-01-01",
  "items": [
-  {
-   "source": "holt",
-   "title": "국내·외 입양인 및 입양가족을 위한 홈페이지 「ITDA 잇다」개설안내",
-   "org": "홀트아동복지회",
-   "url": "https://love.holt.or.kr/request_support/%ea%b5%ad%eb%82%b4%c2%b7%ec%99%b8-%ec%9e%85%ec%96%91%ec%9d%b8-%eb%b0%8f-%ec%9e%85%ec%96%91%ea%b0%80%ec%a1%b1%ec%9d%84-%ec%9c%84%ed%95%9c-%ed%99%88%ed%8e%98%ec%9d%b4%ec%a7%80-%e3%80%8citda-%ec%9e%87/",
-   "start": "2026-01-26",
-   "end": "2026-12-31",
-   "target": [
-    "아동",
-    "청소년"
-   ],
-   "category": [
-    "기타"
-   ]
-  },
-  {
-   "source": "holt",
-   "title": "2026 통합위기가정지원사업 '우리 가족을 지켜주세요' 대상자 모집",
-   "org": "홀트아동복지회",
-   "url": "https://love.holt.or.kr/request_support/2026-%ed%86%b5%ed%95%a9%ec%9c%84%ea%b8%b0%ea%b0%80%ec%a0%95%ec%a7%80%ec%9b%90%ec%82%ac%ec%97%85-%ec%9a%b0%eb%a6%ac-%ea%b0%80%ec%a1%b1%ec%9d%84-%ec%a7%80%ec%bc%9c%ec%a3%bc%ec%84%b8%ec%9a%94/",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "target": [
-    "아동",
-    "청소년"
-   ],
-   "category": [
-    "위기긴급지원"
-   ]
-  },
   {
    "source": "holt",
    "title": "자립준비청년 대학·대학원 고등교육 통합지원사업 '드림플러스' 6기 참여자 모집",
@@ -47,6 +17,22 @@
     "자립지원"
    ],
    "firstSeen": "2026-12-30"
+  },
+  {
+   "source": "holt",
+   "title": "시설청소년 자립역량강화지원사업 '파랑새, 꿈을 향한 날갯짓'10기 모집",
+   "org": "홀트아동복지회",
+   "url": "https://love.holt.or.kr/request_support/holt-children-services-independent-youth-dream-plus-2027/",
+   "start": "2027-01-01",
+   "end": "2027-01-21",
+   "target": [
+    "아동",
+    "청소년"
+   ],
+   "category": [
+    "자립지원"
+   ],
+   "firstSeen": "2027-01-01"
   },
   {
    "source": "kpang",
@@ -98,24 +84,6 @@
   },
   {
    "source": "kpang",
-   "title": "2027년 교통사고 피해가정 신규 장학생 모집",
-   "org": "녹색교통운동",
-   "url": "https://kpang.kr/2026112605/",
-   "start": "2026-11-11",
-   "end": "2026-12-31",
-   "target": [
-    "아동",
-    "청소년",
-    "장애인"
-   ],
-   "category": [
-    "교육비",
-    "위기긴급지원"
-   ],
-   "fetchedAt": "2026-12-07"
-  },
-  {
-   "source": "kpang",
    "title": "2026년 장애인·장애인단체 자동차 정비 지원사업 ‘드림카 시즌 14’",
    "org": "한국장애인재단",
    "url": "https://kpang.kr/2026112701/",
@@ -162,70 +130,6 @@
     "자립지원"
    ],
    "fetchedAt": "2026-12-09"
-  },
-  {
-   "source": "kpang",
-   "title": "2027년 1분기 대한사회복지회 위기가정 지원사업",
-   "org": "대한사회복지회",
-   "url": "https://kpang.kr/2026120101/",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "target": [
-    "위기가정"
-   ],
-   "category": [
-    "생계비",
-    "의료비"
-   ],
-   "fetchedAt": "2026-12-13"
-  },
-  {
-   "source": "kpang",
-   "title": "2027년 녹색교통운동 교통사고 피해가정 장학금 지원사업",
-   "org": "녹색교통운동",
-   "url": "https://kpang.kr/2026120104/",
-   "start": "2026-11-11",
-   "end": "2026-12-31",
-   "target": [
-    "아동",
-    "청소년",
-    "장애인"
-   ],
-   "category": [
-    "교육비",
-    "심리정서지원"
-   ],
-   "fetchedAt": "2026-12-13"
-  },
-  {
-   "source": "kpang",
-   "title": "2026 하반기 카카오같이가치 사회적경제영역 같이기부 모금함 개설 참여단체 모집",
-   "org": "카카오같이가치, 함께일하는재단",
-   "url": "https://kpang.kr/2026120202/",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "target": [],
-   "category": [
-    "기타"
-   ],
-   "fetchedAt": "2026-12-16"
-  },
-  {
-   "source": "kpang",
-   "title": "2027년 빛의소리 희망기금 장학사업 영아티스트 오디션 모집",
-   "org": "함께걷는아이들",
-   "url": "https://kpang.kr/2026120406/",
-   "origin": "https://www.withu.or.kr/USR_main.asp??=News/Notice/view&bbs_no=660&bbs_option_cd=",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "target": [
-    "아동",
-    "장애인"
-   ],
-   "category": [
-    "교육비"
-   ],
-   "fetchedAt": "2026-12-24"
   },
   {
    "source": "kpang",
@@ -293,7 +197,7 @@
    "category": [
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-30"
+   "fetchedAt": "2027-01-01"
   },
   {
    "source": "kpang",
@@ -313,7 +217,7 @@
     "교육비",
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-30"
+   "fetchedAt": "2027-01-01"
   },
   {
    "source": "kpang",
@@ -330,7 +234,7 @@
    "category": [
     "심리정서지원"
    ],
-   "fetchedAt": "2026-12-30"
+   "fetchedAt": "2027-01-01"
   },
   {
    "source": "kpang",
@@ -345,7 +249,7 @@
    "category": [
     "교육비"
    ],
-   "fetchedAt": "2026-12-30"
+   "fetchedAt": "2027-01-01"
   },
   {
    "source": "kpang",
@@ -365,7 +269,7 @@
     "의료비",
     "주거비"
    ],
-   "fetchedAt": "2026-12-30"
+   "fetchedAt": "2027-01-01"
   },
   {
    "source": "kpang",
@@ -397,25 +301,9 @@
    ],
    "category": [
     "생계비",
-    "자립지원",
-    "의료비"
+    "자립지원"
    ],
-   "fetchedAt": "2026-12-30"
-  },
-  {
-   "source": "kpang",
-   "title": "[카카오같이가치·함께일하는재단] 2026년 하반기 사회적경제영역 같이기부 모금함 개설 참여단체 모집",
-   "org": "함께일하는재단",
-   "url": "https://kpang.kr/2026122403/",
-   "origin": "https://hamkke.org/archives/business/53420",
-   "posted": "2026-12-24",
-   "start": "2026-12-24",
-   "end": "2026-12-31",
-   "target": [],
-   "category": [
-    "기타"
-   ],
-   "fetchedAt": "2026-12-30"
+   "fetchedAt": "2027-01-01"
   },
   {
    "source": "kpang",
@@ -434,7 +322,7 @@
     "의료비",
     "자립지원"
    ],
-   "fetchedAt": "2026-12-30"
+   "fetchedAt": "2027-01-01"
   },
   {
    "source": "kpang",
@@ -455,7 +343,7 @@
     "주거비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-30",
+   "fetchedAt": "2027-01-01",
    "firstSeen": "2026-12-30"
   },
   {
@@ -477,7 +365,7 @@
     "의료비",
     "교육비"
    ],
-   "fetchedAt": "2026-12-30",
+   "fetchedAt": "2027-01-01",
    "firstSeen": "2026-12-30"
   },
   {
@@ -495,7 +383,7 @@
    "category": [
     "기타"
    ],
-   "fetchedAt": "2026-12-30",
+   "fetchedAt": "2027-01-01",
    "firstSeen": "2026-12-30"
   },
   {
@@ -517,7 +405,7 @@
     "위기긴급지원",
     "주거비"
    ],
-   "fetchedAt": "2026-12-30",
+   "fetchedAt": "2027-01-01",
    "firstSeen": "2026-12-30"
   },
   {
@@ -553,7 +441,7 @@
    "category": [
     "교육비"
    ],
-   "fetchedAt": "2026-12-30",
+   "fetchedAt": "2027-01-01",
    "firstSeen": "2026-12-30"
   }
  ],
